@@ -1,0 +1,100 @@
+ *{
+    box-sizing: border-box;
+
+    margin: 0;
+    padding: 0;
+    /*font*/
+ }
+.Main-content{
+    display: flex;
+    flex-direction: colummn;
+    justify-content: space-around;
+    align-items: center;
+    /* height: 100vh; */
+}
+body{
+    background-color: #243E7F;
+    color: #222; 
+    /* display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px; */
+    padding: 20px 40px;
+}
+.top-Bar{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid #6F8ED8;
+    padding: 10px 0;
+}
+.Button-row{
+    display: flex;
+    /* flex-direction: row;
+    justify-content: center;
+    align-items: center; */
+    gap: 20px;
+    /* margin-top: 20px;
+    margin-bottom: 20px; */
+}
+.Name-section {
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+    margin-top: 20px;
+}
+.Name-text h1{
+    font-size: 2.5rem;
+    /*font-weight: bold;
+    font-family: 'IBM Plex Sans', sans-serif;*/
+    color:#243E7F;
+}
+.subtitle-Name{
+   font-size: 1.2em;
+    font-family: 'IBM Plex Sans', sans-serif;
+   background-color: #6F8ED8;
+}
+/*profile photo*/
+section{
+    margin-top: 30px;
+}
+h2{
+    color: #243E7F;
+    margin-bottom: 10px;
+}
+.Text-block{
+    background-color: #6F8ED8;
+    color:#243E7F;
+    padding: 20px;
+    width: fit-content;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+.Text-block h5{
+    color: #243E7F;
+    margin-bottom: 5px;
+}
+
+/* .Education-block{
+    background-color: #6F8ED8;
+    color:#243E7F;
+    padding: 20px;
+    width: fit-content;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+.Georgetown-block{
+    font-family: 'IBM Plex Sans', sans-serif;
+    color: #fff;;
+}
+.Activities-block{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    color:#243E7F;
+} */
