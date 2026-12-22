@@ -1,66 +1,212 @@
-
+<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Julia Durfee - Portfolio</title>
-    <link rel="stylesheet" href="./index.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Zalando+Sans:ital,wght@0,200..900;1,200..900&display=swap"
-      rel="stylesheet" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Julia Durfee | Computer Science @ Georgetown</title>
+  <meta name="description" content="Julia Durfee: Georgetown Computer Science student interested in data science and applied AI. Projects, experience and résumé." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
-<body style="background-color:#F4F6F5;">
-<header>
-<div class="top-Bar"></div>
-    <div class="Button-row">
-    <!-- <button onclick="document.location='default.asp'">LinkedIn</button> tried to make the button go somewhere (need java)-->
-    <button>Resume</button>
-    <button>GitHub</button>
-    </div>
-</div> 
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html">Julia Durfee</a>
+    <nav class="nav">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="resume.pdf">Résumé</a>
+    </nav>
+  </div>
 </header>
 
 <main>
-    <section class="Name-section">
-        <div class="Name-text">
-            <h1>Julia Durfee</h1>
-            <p class="subtitle-Name">Georgetown Class of 2028</p>
+
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Julia Durfee</h1>
+        <p class="tagline">Computer Science @ Georgetown ’28 · Student-athlete · Applied AI &amp; data</p>
+        <span class="status">Seeking Summer 2027 internships in data science, ML, or backend engineering</span>
+        <div class="buttons">
+          <a class="btn primary" href="resume.pdf">Résumé</a>
+          <a class="btn" href="https://github.com/JuliaDurfee">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/YOUR-LINKEDIN-URL">LinkedIn</a>
+          <a class="btn" href="mailto:jed163@georgetown.edu">Email</a>
         </div>
-        <!--  <img src="./20240923WROW440 copy.jpg"/> -->
-    </section>
-
-    <section class="Education-block">
-    <h4>Education</h4><!-- think should be h2 -->
-    <div class="Text-block">
-        <h5>Georgetown University</h5><!-- think should be h3 -->
-        <p>
-            Current Sophomore
-            <br>
-            <b>Major: Computer Science</b></br>
-            <b>Relevant Coursework:</b></br>
-            <b>CS 110: Introduction to Computer Science</b></br>
-        </p>
+      </div>
+      <div class="photo">
+        <img class="headshot" src="images/julia.jpg" alt="Julia Durfee" />
+      </div>
     </div>
-</section>
+  </section>
 
-<section class="Activities-block">
-    <h4>Activities</h4><!-- think should be h2 -->
-    <div class="Text-block">
-        <h5>Georgetown University Womens Varsity Rowing </h5><!-- think should be h3 -->
-        <p>
-            lots of time
-        </p>
+  <section class="block" id="about">
+    <div class="wrap">
+      <h2>About</h2>
+      <p class="lead">I’m a Computer Science student at Georgetown University (Class of 2028) and a varsity rower, interested in data science and applied AI.</p>
+      <p class="lead">In Fall 2026, through the IFSA Tech Career Accelerator in Prague, I built the back end of a Czech-language chatbot for a nonprofit that supports families of autistic children. I like building AI systems that real people rely on, and proving they work with careful testing.</p>
     </div>
+  </section>
 
-    <div class="Text-block">
-        <h5>Hoya Developers</h5>
-        <p>love to code</p>
+  <section class="block" id="projects">
+    <div class="wrap">
+      <h2>Projects</h2>
+      <div class="cards">
+
+        <article class="card featured">
+          <span class="kicker">Client project · Prague · Fall 2026</span>
+          <h3>Czech AI chatbot for Via Cordis</h3>
+          <p>A chatbot that answers parents’ questions only from a nonprofit’s approved course materials, cites its sources, and says “no information” instead of guessing. I built the back end: hybrid search, a GDPR privacy pipeline, the Google Drive sync, and the evaluation.</p>
+          <div class="stats">
+            <div class="stat"><b>40 → 44</b><span>of 51 test questions answered from the right source</span></div>
+            <div class="stat"><b>9 / 9</b><span>out-of-scope questions answered honestly</span></div>
+            <div class="stat"><b>3/5 → 7/7</b><span>personal details caught after a bug fix</span></div>
+          </div>
+          <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">RAG</span><span class="tag">PostgreSQL + pgvector</span><span class="tag">Azure OpenAI</span></div>
+          <a class="card-link" href="via-cordis.html">Read the case study →</a>
+        </article>
+
+        <article class="card">
+          <span class="kicker">AI course project</span>
+          <h3>X vs. O image classifier</h3>
+          <p>Built and compared a perceptron, an MLP and a CNN in PyTorch on 540 whiteboard photos, with a lighting- and colour-invariant preprocessing pipeline. Over 96% test accuracy across all models.</p>
+          <div class="tags"><span class="tag">PyTorch</span><span class="tag">Computer vision</span><span class="tag">CNN</span></div>
+          <a class="card-link" href="https://github.com/JuliaDurfee/AIProjectXO">View on GitHub →</a>
+        </article>
+
+        <article class="card">
+          <span class="kicker">AI course project</span>
+          <h3>Blackjack strategy tournament</h3>
+          <p>Built Blackjack strategy tables two ways, with dynamic programming and with reinforcement learning, and compared them.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Reinforcement learning</span><span class="tag">Dynamic programming</span></div>
+          <a class="card-link" href="https://github.com/JuliaDurfee/BlackjackTournament">View on GitHub →</a>
+        </article>
+
+        <article class="card">
+          <span class="kicker">Hoya Developers bootcamp</span>
+          <h3>Class attendance tracker</h3>
+          <p>A multi-page web app for professors to record attendance, with a Firestore data model that updates every page in real time and a history view that flags absences.</p>
+          <div class="tags"><span class="tag">JavaScript</span><span class="tag">Firebase</span><span class="tag">Firestore</span></div>
+          <a class="card-link" href="https://github.com/JuliaDurfee/Julia-HoyaDev-Final">View on GitHub →</a>
+        </article>
+
+        <article class="card">
+          <span class="kicker">Advanced Programming</span>
+          <h3>Multi-client chat server</h3>
+          <p>A multithreaded Java client-server chat app that relays real-time messages over TCP sockets, with one thread per client.</p>
+          <div class="tags"><span class="tag">Java</span><span class="tag">Multithreading</span><span class="tag">TCP sockets</span></div>
+        </article>
+
+      </div>
     </div>
-</section>
+  </section>
+
+  <section class="block" id="experience">
+    <div class="wrap">
+      <h2>Experience</h2>
+
+      <div class="entry">
+        <div class="entry-head">
+          <h3>Back End Developer (Student Consultant), Via Cordis</h3>
+          <span class="when">Sep 2026 – Dec 2026</span>
+        </div>
+        <p class="where">IFSA Tech Career Accelerator · Prague, Czech Republic</p>
+        <ul>
+          <li>Built the Python (FastAPI) back end of a Czech RAG chatbot on a 3-person Agile team, deployed on Azure in the EU</li>
+          <li>Raised correct-source-first retrieval from 40 to 44 of 51 test questions with hybrid vector + Czech keyword search and a re-ranker</li>
+          <li>Built a GDPR-compliant privacy pipeline; found and fixed a Unicode bug, raising detection from 3/5 to 7/7</li>
+          <li>Audited client data and redesigned the scope into a human-verified answer engine; handed over the cloud accounts and documentation</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <h3>Retail Sales Associate, J.Crew</h3>
+          <span class="when">May 2026 – Sep 2026</span>
+        </div>
+        <p class="where">Chestnut Hill, MA</p>
+        <ul>
+          <li>Earned the Q2 MVP award for increasing customers’ purchases through personalized recommendations</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="education">
+    <div class="wrap">
+      <h2>Education &amp; activities</h2>
+
+      <div class="entry">
+        <div class="entry-head">
+          <h3>Georgetown University, B.S. Computer Science</h3>
+          <span class="when">Expected May 2028</span>
+        </div>
+        <p class="where">College of Arts &amp; Sciences · Washington, DC</p>
+        <ul>
+          <li>Coursework: Artificial Intelligence, Data Structures, Advanced Programming, Programming Languages, Economic Statistics, Linear Algebra (Spring 2027)</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <h3>IFSA Tech Career Accelerator</h3>
+          <span class="when">Fall 2026</span>
+        </div>
+        <p class="where">Prague, Czech Republic</p>
+        <ul>
+          <li>15-week tech-sector program; delivered an AI chatbot to a Czech nonprofit client</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <h3>Georgetown Varsity Women’s Rowing</h3>
+          <span class="when">Aug 2024 – Present</span>
+        </div>
+        <ul>
+          <li>Train 40+ hours a week in season while keeping strong academic standing</li>
+          <li>Helped coaches recruit 30+ high school athletes; run the team’s Instagram, growing views by 60%</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <h3>Hoya Developers</h3>
+          <span class="when">Sep 2025 – Present</span>
+        </div>
+        <ul>
+          <li>Completed a 12-week web development bootcamp (Node.js, GitHub, Figma)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="skills">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <dl class="skills">
+        <dt>Languages</dt><dd>Python, SQL, Java, C++, JavaScript, HTML/CSS, R</dd>
+        <dt>AI &amp; data</dt><dd>RAG, embeddings and vector search (pgvector), PyTorch, Azure OpenAI, prompt engineering, PostgreSQL</dd>
+        <dt>Tools</dt><dd>FastAPI, Git/GitHub, GitHub Actions, pytest, Firebase, Node.js, Linux</dd>
+        <dt>Spoken</dt><dd>English, Spanish (proficient)</dd>
+      </dl>
+    </div>
+  </section>
+
 </main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Julia Durfee</span>
+    <span><a href="mailto:jed163@georgetown.edu">jed163@georgetown.edu</a> · <a href="https://github.com/JuliaDurfee">GitHub</a> · <a href="https://www.linkedin.com/in/YOUR-LINKEDIN-URL">LinkedIn</a></span>
+  </div>
+</footer>
+
 </body>
 </html>
-
-

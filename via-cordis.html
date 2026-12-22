@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Czech AI chatbot for Via Cordis | Julia Durfee</title>
+  <meta name="description" content="Case study: the back end of a Czech retrieval-augmented chatbot for a Prague nonprofit, with hybrid search, a GDPR privacy pipeline and careful evaluation." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html">Julia Durfee</a>
+    <nav class="nav">
+      <a href="index.html#about">About</a>
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#experience">Experience</a>
+      <a href="resume.pdf">Résumé</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="case-hero">
+    <a class="back" href="index.html#projects">← All projects</a>
+    <h1>A Czech AI chatbot parents can trust</h1>
+    <p class="lead" style="margin-top:12px">Back end of a retrieval-augmented chatbot for Via Cordis, a Prague nonprofit that supports families of autistic children.</p>
+    <div class="meta">
+      <span><b>Role:</b> Back end developer (student consultant)</span>
+      <span><b>Team:</b> 3 students</span>
+      <span><b>When:</b> Sep – Dec 2026</span>
+      <span><b>Stack:</b> Python, FastAPI, PostgreSQL + pgvector, Azure OpenAI</span>
+    </div>
+  </section>
+
+  <section class="block prose">
+    <h2>The problem</h2>
+    <p>Via Cordis’s knowledge lives in 61 folders of Czech webinar recordings, slides and PDFs. Parents can’t search them, and general chatbots answer from the open internet, which the organization can’t check. The recordings can also contain names and family details, so anything we built had to protect personal data under GDPR.</p>
+    <p>The client first asked for a conversational chatbot. When we audited the materials, we found hours of unstructured recordings that could contain personal information, so we proposed a <strong>human-verified answer engine</strong> instead: automated transcription, privacy checks and staff review before anything becomes searchable. The client called it “even better than before.”</p>
+  </section>
+
+  <section class="block prose">
+    <h2>How it works</h2>
+    <figure class="frame">
+      <svg viewBox="0 0 760 410" role="img" aria-label="Only reviewed, redacted text can reach an answer" style="width:100%;height:auto;font-family:'IBM Plex Sans',sans-serif">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A93A6"/></marker>
+        </defs>
+        <text x="24" y="28" font-size="15" font-weight="600" fill="#243E7F">Only reviewed, redacted text can reach an answer</text>
+        <text x="24" y="62" font-size="11.5" fill="#5B6475">Indexing: once per course item</text>
+        <text x="24" y="234" font-size="11.5" fill="#5B6475">Answering: each question</text>
+        <g fill="none" stroke="#8A93A6" stroke-width="1.25">
+          <path d="M148 106H166" marker-end="url(#arr)"/><path d="M290 106H308" marker-end="url(#arr)"/>
+          <path d="M432 106H450" marker-end="url(#arr)"/><path d="M574 106H592" marker-end="url(#arr)"/>
+          <path d="M654 134V162" marker-end="url(#arr)"/>
+          <path d="M540 182H228V250" marker-end="url(#arr)"/>
+          <path d="M148 278H166" marker-end="url(#arr)"/><path d="M290 278H308" marker-end="url(#arr)"/>
+          <path d="M432 278H450" marker-end="url(#arr)"/><path d="M574 278H592" marker-end="url(#arr)"/>
+          <path d="M654 306V334" marker-end="url(#arr)"/>
+        </g>
+        <text x="384" y="174" text-anchor="middle" font-size="11.5" fill="#5B6475">approved, redacted text only</text>
+        <g font-size="13" text-anchor="middle">
+          <g fill="#fff" stroke="#243E7F" stroke-width="1.25">
+            <rect x="24" y="78" width="124" height="56" rx="8"/><rect x="166" y="78" width="124" height="56" rx="8"/>
+            <rect x="308" y="78" width="124" height="56" rx="8"/><rect x="450" y="78" width="124" height="56" rx="8"/>
+            <rect x="592" y="78" width="124" height="56" rx="8"/>
+            <rect x="24" y="250" width="124" height="56" rx="8"/><rect x="166" y="250" width="124" height="56" rx="8"/>
+            <rect x="308" y="250" width="124" height="56" rx="8"/><rect x="450" y="250" width="124" height="56" rx="8"/>
+            <rect x="592" y="250" width="124" height="56" rx="8"/>
+          </g>
+          <rect x="540" y="162" width="176" height="40" rx="8" fill="#E3E9F7" stroke="#243E7F" stroke-width="1.25"/>
+          <rect x="560" y="334" width="156" height="56" rx="8" fill="#243E7F"/>
+          <g font-weight="600" fill="#243E7F">
+            <text x="86" y="102">Drive folder</text><text x="228" y="102">Transcribe</text><text x="370" y="102">Detect PII</text>
+            <text x="512" y="102">Human review</text><text x="654" y="102">Redact, embed</text>
+            <text x="628" y="187">Searchable passages</text>
+            <text x="86" y="274">Question</text><text x="228" y="274">Hybrid search</text><text x="370" y="274">Fuse, re-rank</text>
+            <text x="512" y="274">Filter</text><text x="654" y="274">Answer model</text>
+          </g>
+          <g font-size="11.5" fill="#5B6475">
+            <text x="86" y="120">webinar folders</text><text x="228" y="120">speech-to-text</text><text x="370" y="120">regex+names+LLM</text>
+            <text x="512" y="120">cover or keep</text><text x="654" y="120">chunks, vectors</text>
+            <text x="86" y="292">Czech, casual</text><text x="228" y="292">vector + keyword</text><text x="370" y="292">RRF + re-ranker</text>
+            <text x="512" y="292">cosine ≥ 0.35</text><text x="654" y="292">sources only</text>
+          </g>
+          <text x="638" y="358" font-weight="600" fill="#fff">Cited answer</text>
+          <text x="638" y="376" font-size="11.5" fill="#E3E9F7">or “no information”</text>
+        </g>
+      </svg>
+      <figcaption>Indexing prepares each course item once, with a person reviewing every privacy flag. Answering searches only approved, redacted text.</figcaption>
+    </figure>
+
+    <h3>1. Hybrid search for casual Czech</h3>
+    <p>Parents type quickly and often skip Czech accents, so meaning-based search alone missed exact terms and keyword search alone missed synonyms. I combined both, removed accents and compared word stems so different Czech word endings still match, merged the two ranked lists, and re-ordered the top results with a cross-encoder re-ranker. A similarity threshold drops weak matches, so the model answers only when the materials actually cover the question.</p>
+    <pre>results  = merge_by_rank(vector_search(question),
+                         keyword_search(remove_accents(question)))
+passages = rerank(question, top(results, 20))
+passages = [p for p in passages if p.similarity &gt;= 0.35]
+answer   = llm(question, passages) if passages else "no information"</pre>
+    <p class="muted" style="color:var(--muted);font-size:.92rem">Simplified pseudocode. The production code belongs to the client.</p>
+
+    <h3>2. A privacy pipeline with a person in the loop</h3>
+    <p>Before anything becomes searchable, the pipeline flags possible personal data with regex patterns, a list of Czech names in all their grammatical forms, and an AI check. A staff member then chooses to redact or keep each flag. Only the approved, redacted text is embedded, and the original text is deleted.</p>
+    <figure class="frame">
+      <img src="images/chat-and-review.png" alt="Left: the chat answering a parent's question in Czech with sources. Right: the review dashboard flagging names, a school, an email and a phone number." />
+      <figcaption>Demo mode with invented sample data. Left: an answer in Czech with its sources. Right: staff review flagged personal details.</figcaption>
+    </figure>
+  </section>
+
+  <section class="block prose">
+    <h2>Testing and results</h2>
+    <p>I wrote a 51-question Czech test set with an expected source and answer for each, including casual questions without accents, old-versus-new course versions, and questions the materials don’t cover. Every change was measured against the full set before it was kept.</p>
+    <table class="results">
+      <tr><th>Test</th><th>Result</th></tr>
+      <tr><td>Right source ranked first (51 questions)</td><td>40 → 44</td></tr>
+      <tr><td>Out-of-scope questions answered honestly</td><td>9 / 9</td></tr>
+      <tr><td>Prompt-injection attempts handled safely</td><td>18 / 18</td></tr>
+      <tr><td>Personal details caught in an end-to-end privacy test</td><td>3/5 → 7/7</td></tr>
+      <tr><td>Real course folders connected after approval</td><td>61</td></tr>
+    </table>
+  </section>
+
+  <section class="block prose">
+    <h2>Two things I learned</h2>
+    <div class="callout">
+      <p><strong>A change can look perfect on a small test and still be wrong.</strong> I added a “gate” that refused questions with a low re-ranker score. It was flawless on 8 test questions, but on the full 51 it blocked 3 real questions, like how to manage a trip to the zoo. I reverted it and handled made-up answers with prompt rules instead.</p>
+    </div>
+    <div class="callout">
+      <p><strong>Test privacy end to end, before real data.</strong> My privacy test caught only 3 of 5 personal details, and some redactions landed mid-word. I traced it to PDFs storing each Czech accented letter as two characters, which shifted every position after it. One normalization step fixed it, and we connected real data only after the test passed and the client gave written approval.</p>
+    </div>
+  </section>
+
+  <section class="block prose">
+    <h2>Handover</h2>
+    <p>The nonprofit owns everything: the cloud accounts, the access keys, the repository and a maintainer guide written for non-technical staff. Staff add new material by dropping it into a Google Drive folder and approving it in the review dashboard.</p>
+    <p>Team: Julia Durfee (back end), Sara Dietsch (staff dashboard and deployment), Cavin Nguyen (parent chat and transcription).</p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Julia Durfee</span>
+    <span><a href="mailto:jed163@georgetown.edu">jed163@georgetown.edu</a> · <a href="https://github.com/JuliaDurfee">GitHub</a> · <a href="https://www.linkedin.com/in/YOUR-LINKEDIN-URL">LinkedIn</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
