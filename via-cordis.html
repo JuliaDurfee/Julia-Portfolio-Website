@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Czech AI chatbot for Via Cordis | Julia Durfee</title>
-  <meta name="description" content="Case study: the back end of a Czech retrieval-augmented chatbot for a Prague nonprofit, with hybrid search, a GDPR privacy pipeline and careful evaluation." />
+  <meta name="description" content="Case study: the back-end of a Czech retrieval-augmented chatbot for a Prague nonprofit, with hybrid search, a GDPR privacy pipeline and careful evaluation." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet" />
@@ -29,9 +29,9 @@
   <section class="case-hero">
     <a class="back" href="index.html#projects">← All projects</a>
     <h1>A Czech AI chatbot parents can trust</h1>
-    <p class="lead" style="margin-top:12px">Back end of a retrieval-augmented chatbot for Via Cordis, a Prague nonprofit that supports families of autistic children.</p>
+    <p class="lead" style="margin-top:12px">Back-end of a retrieval-augmented chatbot for Via Cordis, a Prague nonprofit that supports families of autistic children.</p>
     <div class="meta">
-      <span><b>Role:</b> Back end developer (student consultant)</span>
+      <span><b>Role:</b> Back-end developer (student consultant)</span>
       <span><b>Team:</b> 3 students</span>
       <span><b>When:</b> Sep – Dec 2026</span>
       <span><b>Stack:</b> Python, FastAPI, PostgreSQL + pgvector, Azure OpenAI</span>
@@ -43,8 +43,8 @@
 
   <section class="block prose">
     <h2>The problem</h2>
-    <p>Via Cordis’s knowledge lives in 61 folders of Czech webinar recordings, slides and PDFs. Parents can’t search them, and general chatbots answer from the open internet, which the organization can’t check. The recordings can also contain names and family details, so anything we built had to protect personal data under GDPR.</p>
-    <p>The client first asked for a conversational chatbot. When we audited the materials, we found hours of unstructured recordings that could contain personal information, so we proposed a <strong>human-verified answer engine</strong> instead: automated transcription, privacy checks and staff review before anything becomes searchable. The client called it “even better than before.”</p>
+    <p>Via Cordis’s knowledge lives in 61 folders of Czech webinar recordings, slides, and PDFs. Parents can’t search them, and general chatbots answer from the open internet, which the organization can’t check. The recordings can also contain personal information, so anything we built had to protect personal data under GDPR.</p>
+    <p>The client first asked for a conversational chatbot. When we audited the materials, we found hours of unstructured recordings that could contain personal information, so we proposed a <strong>human-verified answer engine</strong> instead: automated transcription, privacy checks, and staff review before anything becomes searchable. The client called it “even better than before.”</p>
   </section>
 
   <section class="block prose">
@@ -66,7 +66,7 @@
           <path d="M432 278H450" marker-end="url(#arr)"/><path d="M574 278H592" marker-end="url(#arr)"/>
           <path d="M654 306V334" marker-end="url(#arr)"/>
         </g>
-        <text x="384" y="174" text-anchor="middle" font-size="11.5" fill="#5B6475">approved, redacted text only</text>
+        <text x="384" y="174" text-anchor="middle" font-size="11.5" fill="#5B6475">approved and redacted text only</text>
         <g font-size="13" text-anchor="middle">
           <g fill="#fff" stroke="#243E7F" stroke-width="1.25">
             <rect x="24" y="78" width="124" height="56" rx="8"/><rect x="166" y="78" width="124" height="56" rx="8"/>
@@ -99,7 +99,7 @@
     </figure>
 
     <h3>1. Hybrid search for casual Czech</h3>
-    <p>Parents type quickly and often skip Czech accents, so meaning-based search alone missed exact terms and keyword search alone missed synonyms. I combined both, removed accents and compared word stems so different Czech word endings still match, merged the two ranked lists, and re-ordered the top results with a cross-encoder re-ranker. A similarity threshold drops weak matches, so the model answers only when the materials actually cover the question.</p>
+    <p>Parents type quickly and often skip Czech accents, so meaning-based search alone missed exact terms and keyword search alone missed synonyms. I combined both, removed accents, and compared word stems so different Czech word endings still match, merged the two ranked lists, and re-ordered the top results with a cross-encoder re-ranker. A similarity threshold drops weak matches, so the model answers only when the materials actually cover the question.</p>
     <pre>results  = merge_by_rank(vector_search(question),
                          keyword_search(remove_accents(question)))
 passages = rerank(question, top(results, 20))
@@ -108,7 +108,7 @@ answer   = llm(question, passages) if passages else "no information"</pre>
     <p class="muted" style="color:var(--muted);font-size:.92rem">Simplified pseudocode. The production code belongs to the client.</p>
 
     <h3>2. A privacy pipeline with a person in the loop</h3>
-    <p>Before anything becomes searchable, the pipeline flags possible personal data with regex patterns, a list of Czech names in all their grammatical forms, and an AI check. A staff member then chooses to redact or keep each flag. Only the approved, redacted text is embedded, and the original text is deleted.</p>
+    <p>Before anything becomes searchable, the pipeline flags possible personal data with regex patterns, a list of Czech names in all their grammatical forms, and an AI check. A staff member then chooses to redact or keep each automatically detected flag. Additionally, a staff member can add a new flag. Only the approved, redacted text is embedded, and the original text is deleted.</p>
     <figure class="frame">
       <img src="images/chat-and-review.png" alt="Left: the chat answering a parent's question in Czech with sources. Right: the review dashboard flagging names, a school, an email and a phone number." />
       <figcaption>Demo mode with invented sample data. Left: an answer in Czech with its sources. Right: staff review flagged personal details.</figcaption>
@@ -132,7 +132,7 @@ answer   = llm(question, passages) if passages else "no information"</pre>
     <h2>Technical details</h2>
 
     <h3>Why retrieval instead of fine-tuning</h3>
-    <p>We used retrieval-augmented generation (RAG) with pretrained models rather than training our own, for three reasons:</p>
+    <p>We used retrieval-augmented generation (RAG) with pretrained models rather than training our own for three reasons:</p>
     <ul>
       <li><strong>Little data:</strong> a few dozen courses is far too little to fine-tune a language model well.</li>
       <li><strong>Privacy:</strong> personal data trained into a model’s weights can’t be removed, but a passage in a database can be corrected or deleted at any time.</li>
@@ -154,7 +154,7 @@ answer   = llm(question, passages) if passages else "no information"</pre>
     <h3>Design decisions, made by testing</h3>
     <ul>
       <li><strong>Keyword weight 0.5:</strong> keyword results count half as much as meaning-based results, so a passage can’t win just by repeating a common word.</li>
-      <li><strong>Threshold 0.35:</strong> raised after weak passages produced a wrong answer; the full test set confirmed it didn’t block real questions.</li>
+      <li><strong>Threshold 0.35:</strong> was raised after weak passages produced a wrong answer; the full test set confirmed it didn’t block real questions.</li>
       <li><strong>Newest version wins:</strong> when a course is updated, only its latest version is searched, after old and new versions were getting mixed in answers.</li>
       <li><strong>Follow-up questions:</strong> a short model call rewrites a follow-up like “and what if she cries?” into a standalone question before searching.</li>
       <li><strong>Unicode NFC normalization:</strong> all extracted text is normalized so each accented letter is one character, which fixed the privacy bug described below.</li>
@@ -173,16 +173,16 @@ answer   = llm(question, passages) if passages else "no information"</pre>
 
     <h3>Errors I found, and what I did</h3>
     <ul>
-      <li><strong>Old and new versions mixed:</strong> fixed with the newest-version rule.</li>
-      <li><strong>Casual or accent-free Czech and the organization’s own metaphors</strong>, which parents use but a general model doesn’t recognize: improved with accent-free search and re-ranking; still a known weakness.</li>
+      <li><strong>Old and new versions mixed:</strong> both versions returned to LLM, and it was fixed with the newest-version rule.</li>
+      <li><strong>Casual or accent-free Czech and the organization’s own metaphors</strong> (a general model doesn’t recognize): Parents can use them and accent free casual language (without accents), so we improved with accent-free search and re-ranking; still a known weakness.</li>
       <li><strong>Similarity scores overlap:</strong> the highest off-topic score (0.611) was above the lowest real one (0.414), so no single cut-off separates them; the final check is done by prompt rules.</li>
-      <li><strong>The model adding general knowledge</strong> (e.g. a detail not in the source): reduced with a rule to answer only from the passages.</li>
+      <li><strong>The model adding general knowledge</strong> (e.g., a detail not in the source): reduced with a rule to answer only from the passages.</li>
     </ul>
 
     <h3>Limitations and next steps</h3>
     <ul>
       <li>We tuned and tested on the same 51 invented questions, so the scores are likely optimistic. Next: a held-out test set with real questions from Via Cordis, graded by a native speaker.</li>
-      <li>Rewrite every question into standard Czech before searching, not only follow-ups.</li>
+      <li>Rewrite every question into standard Czech before searching, not only for follow-ups.</li>
       <li>Add a Czech named-entity recognition model as an extra privacy check; a person still reviews every flag.</li>
     </ul>
   </section>
@@ -190,16 +190,16 @@ answer   = llm(question, passages) if passages else "no information"</pre>
   <section class="block prose">
     <h2>Two things I learned</h2>
     <div class="callout">
-      <p><strong>A change can look perfect on a small test and still be wrong.</strong> I added a “gate” that refused questions with a low re-ranker score. It was flawless on 8 test questions, but on the full 51 it blocked 3 real questions, like how to manage a trip to the zoo. I reverted it and handled made-up answers with prompt rules instead.</p>
+      <p><strong>A change can look perfect on a small test and still be wrong.</strong> I added a “gate” that refused questions with a low re-ranker score. It was flawless on 8 test questions, but on the full 51, it blocked 3 real questions, like how to manage a trip to the zoo. I reverted it and handled made-up answers with prompt rules instead.</p>
     </div>
     <div class="callout">
-      <p><strong>Test privacy end to end, before real data.</strong> My privacy test caught only 3 of 5 personal details, and some redactions landed mid-word. I traced it to PDFs storing each Czech accented letter as two characters, which shifted every position after it. One normalization step fixed it, and we connected real data only after the test passed and the client gave written approval.</p>
+      <p><strong>Test privacy end-to-end, before real data.</strong> My privacy test caught only 3 of 5 personal details, and some redactions landed mid-word. I traced it to PDFs storing each Czech accented letter as two characters, which shifted every position after it. One normalization step fixed it, and we connected real data only after the test passed and the client gave written approval.</p>
     </div>
   </section>
 
   <section class="block prose">
     <h2>Handover</h2>
-    <p>The nonprofit owns everything: the cloud accounts, the access keys, the repository and a maintainer guide written for non-technical staff. Staff add new material by dropping it into a Google Drive folder and approving it in the review dashboard.</p>
+    <p>The nonprofit owns everything: the cloud accounts, the access keys, the repository, and a maintainer guide written for non-technical staff. Staff add new material by dropping it into a Google Drive folder and approving it in the review dashboard.</p>
   </section>
   <section class="block prose" id="team">
     <h2>Team</h2>
