@@ -36,6 +36,9 @@
       <span><b>When:</b> Sep – Dec 2026</span>
       <span><b>Stack:</b> Python, FastAPI, PostgreSQL + pgvector, Azure OpenAI</span>
     </div>
+    <div class="buttons">
+      <a class="btn primary" href="via-cordis-project-summary.pdf">One-page summary (PDF)</a>
+    </div>
   </section>
 
   <section class="block prose">
@@ -123,6 +126,65 @@ answer   = llm(question, passages) if passages else "no information"</pre>
       <tr><td>Personal details caught in an end-to-end privacy test</td><td>3/5 → 7/7</td></tr>
       <tr><td>Real course folders connected after approval</td><td>61</td></tr>
     </table>
+  </section>
+
+  <section class="block prose" id="technical">
+    <h2>Technical details</h2>
+
+    <h3>Why retrieval instead of fine-tuning</h3>
+    <p>We used retrieval-augmented generation (RAG) with pretrained models rather than training our own, for three reasons:</p>
+    <ul>
+      <li><strong>Little data:</strong> a few dozen courses is far too little to fine-tune a language model well.</li>
+      <li><strong>Privacy:</strong> personal data trained into a model’s weights can’t be removed, but a passage in a database can be corrected or deleted at any time.</li>
+      <li><strong>Updates and cost:</strong> a new course is searchable as soon as staff approve it, with no retraining.</li>
+    </ul>
+
+    <h3>Components</h3>
+    <table class="results">
+      <tr><th>Part</th><th>What we used</th></tr>
+      <tr><td>Embeddings</td><td>text-embedding-3-large (1024-d), stored in PostgreSQL with pgvector</td></tr>
+      <tr><td>Keyword search</td><td>Postgres full-text, accents removed, 3–4-letter stems</td></tr>
+      <tr><td>Fusion</td><td>Reciprocal rank fusion, keyword weight 0.5</td></tr>
+      <tr><td>Re-ranker</td><td>bge-reranker-v2-m3 cross-encoder, accent-free input</td></tr>
+      <tr><td>Filter</td><td>Cosine similarity ≥ 0.35, within 0.07 of the best match</td></tr>
+      <tr><td>Answer model</td><td>Azure OpenAI (EU), answers only from retrieved passages</td></tr>
+      <tr><td>Transcription</td><td>gpt-4o-transcribe (EU), split at pauses (built by a teammate)</td></tr>
+    </table>
+
+    <h3>Design decisions, made by testing</h3>
+    <ul>
+      <li><strong>Keyword weight 0.5:</strong> keyword results count half as much as meaning-based results, so a passage can’t win just by repeating a common word.</li>
+      <li><strong>Threshold 0.35:</strong> raised after weak passages produced a wrong answer; the full test set confirmed it didn’t block real questions.</li>
+      <li><strong>Newest version wins:</strong> when a course is updated, only its latest version is searched, after old and new versions were getting mixed in answers.</li>
+      <li><strong>Follow-up questions:</strong> a short model call rewrites a follow-up like “and what if she cries?” into a standalone question before searching.</li>
+      <li><strong>Unicode NFC normalization:</strong> all extracted text is normalized so each accented letter is one character, which fixed the privacy bug described below.</li>
+    </ul>
+
+    <h3>How I evaluated changes</h3>
+    <p>Each test run saved its results to a file, and I checked every answer against the expected Czech answer by hand. Three runs on the same day show how the measurement drove decisions:</p>
+    <table class="results">
+      <tr><th>Run</th><th>Right source first / in results</th></tr>
+      <tr><td>Baseline: full retrieval pipeline</td><td>44 / 48</td></tr>
+      <tr><td>Re-ranker “gate” on: looked perfect on 8 questions, but blocked 3 real ones on the full set</td><td>42 / 46</td></tr>
+      <tr><td>Gate reverted</td><td>43 / 47*</td></tr>
+    </table>
+    <p style="font-size:.88rem;color:var(--muted)">*One question hit a server error (502) in this run, so it wasn’t scored.</p>
+    <p>The source metric also undercounts: an honest “no information” still counts as a miss if any source is returned. The median answer took about 5.5 seconds, and 247 automated tests run in GitHub Actions on every push.</p>
+
+    <h3>Errors I found, and what I did</h3>
+    <ul>
+      <li><strong>Old and new versions mixed:</strong> fixed with the newest-version rule.</li>
+      <li><strong>Casual or accent-free Czech and Via Cordis’s own terms</strong> (like a child being “on red” on their feelings thermometer): improved with accent-free search and re-ranking; still a known weakness.</li>
+      <li><strong>Similarity scores overlap:</strong> the highest off-topic score (0.611) was above the lowest real one (0.414), so no single cut-off separates them; the final check is done by prompt rules.</li>
+      <li><strong>The model adding general knowledge</strong> (e.g. a detail not in the source): reduced with a rule to answer only from the passages.</li>
+    </ul>
+
+    <h3>Limitations and next steps</h3>
+    <ul>
+      <li>We tuned and tested on the same 51 invented questions, so the scores are likely optimistic. Next: a held-out test set with real questions from Via Cordis, graded by a native speaker.</li>
+      <li>Rewrite every question into standard Czech before searching, not only follow-ups.</li>
+      <li>Add a Czech named-entity recognition model as an extra privacy check; a person still reviews every flag.</li>
+    </ul>
   </section>
 
   <section class="block prose">
