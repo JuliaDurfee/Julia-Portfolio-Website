@@ -174,7 +174,7 @@ answer   = llm(question, passages) if passages else "no information"</pre>
     <h3>Errors I found, and what I did</h3>
     <ul>
       <li><strong>Old and new versions mixed:</strong> fixed with the newest-version rule.</li>
-      <li><strong>Casual or accent-free Czech and Via Cordis’s own terms</strong> (like a child being “on red” on their feelings thermometer): improved with accent-free search and re-ranking; still a known weakness.</li>
+      <li><strong>Casual or accent-free Czech and the organization’s own metaphors</strong>, which parents use but a general model doesn’t recognize: improved with accent-free search and re-ranking; still a known weakness.</li>
       <li><strong>Similarity scores overlap:</strong> the highest off-topic score (0.611) was above the lowest real one (0.414), so no single cut-off separates them; the final check is done by prompt rules.</li>
       <li><strong>The model adding general knowledge</strong> (e.g. a detail not in the source): reduced with a rule to answer only from the passages.</li>
     </ul>
